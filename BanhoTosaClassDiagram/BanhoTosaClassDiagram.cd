@@ -1,0 +1,85 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ClassDiagram MajorVersion="1" MinorVersion="1" MembersFormat="NameAndType">
+  <Class Name="BanhoTosaDomain.Dono">
+    <Position X="0.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAgAAACAAAAAAAQACAAAAAAAAAAAAAAAEAAAA=</HashCode>
+      <FileName>Dono.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Pet" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="BanhoTosaDomain.Pet">
+    <Position X="3.25" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AACCAAAAAAAAAAAAAAAAAAAAAAAAEAAAAAAAAAGAAAA=</HashCode>
+      <FileName>Pet.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Agendamento" />
+      <Property Name="Porte" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="BanhoTosaDomain.Servico">
+    <Position X="1.25" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAQAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAACAAAA=</HashCode>
+      <FileName>Servico.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Agendamento" />
+      <Property Name="Tarefa" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="BanhoTosaDomain.Agendamento">
+    <Position X="4" Y="3" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAEAAAAAAAAAAAAAAAAAAAAABAAAAAgAAAAAgA=</HashCode>
+      <FileName>Agendamento.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Pagamento" />
+      <Property Name="DescontoServico" />
+    </ShowAsAssociation>
+  </Class>
+  <Class Name="BanhoTosaDomain.Pagamento">
+    <Position X="5.25" Y="4.75" Width="1.75" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAIAAAAAAAAAAAQAAIAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Pagamento.cs</FileName>
+    </TypeIdentifier>
+  </Class>
+  <Class Name="BanhoTosaDomain.DescontoServico">
+    <Position X="2.75" Y="4.75" Width="2" />
+    <TypeIdentifier>
+      <HashCode>AABAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+      <FileName>DescontoServico.cs</FileName>
+    </TypeIdentifier>
+    <ShowAsAssociation>
+      <Property Name="Tipo" />
+    </ShowAsAssociation>
+  </Class>
+  <Enum Name="BanhoTosaDomain.Tarefa">
+    <Position X="0.5" Y="5" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAQAAAAAAAAAAAAAAAAAAABAgAAAAAAAAAAAAAA=</HashCode>
+      <FileName>Tarefa.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="BanhoTosaDomain.Porte">
+    <Position X="5.5" Y="0.75" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAQAAAIAAAAAQAAAAAAAAAAAAA=</HashCode>
+      <FileName>Espécie.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Enum Name="BanhoTosaDomain.Tipo">
+    <Position X="3.25" Y="6.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAQAAAAAAEAAAAAAAAAAAAEA=</HashCode>
+      <FileName>Tipo.cs</FileName>
+    </TypeIdentifier>
+  </Enum>
+  <Font Name="Segoe UI" Size="9" />
+</ClassDiagram>
