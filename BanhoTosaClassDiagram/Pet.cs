@@ -5,46 +5,14 @@ using System.Text;
 
 namespace BanhoTosaDomain
 {
-    public class Pet
+    public class Pet : BaseEntity
     {
-        public string Nome
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public string Nome { get; set; }
 
-        public string Especie
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public string Especie { get; set; }
 
-        public Porte Porte
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public Porte Porte { get; set; }
 
-        public int Id
-        {
-            get => default;
-            set
-            {
-            }
-        }
-
-        public Agendamento Agendamento
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public Agendamento Agendamento { get; set; }
     }
 }

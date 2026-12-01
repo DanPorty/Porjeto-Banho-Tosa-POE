@@ -7,20 +7,8 @@ namespace BanhoTosaDomain
 {
     public class DescontoServico
     {
-        public double Porcentagem
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public double Porcentagem { get; set; }
 
-        public Tipo Tipo
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public Tipo Tipo { get; set; }
     }
 }

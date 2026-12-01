@@ -7,28 +7,10 @@ namespace BanhoTosaDomain
 {
     public class Pagamento
     {
-        public double ValorTotal
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public double ValorTotal { get; set; }
 
-        public string MetodoPag
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public string MetodoPag { get; set; }
 
-        public bool FoiPago
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public bool FoiPago { get; set; }
     }
 }

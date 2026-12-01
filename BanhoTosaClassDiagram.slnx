@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="BanhoTosaClassDiagram/BanhoTosaDomain.csproj" />
+  <Project Path="BanhoTosaRepository/BanhoTosaRepository.csproj" Id="aa5c3b01-6c55-4f61-824d-7ef1e98e1ee5" />
 </Solution>

@@ -17,8 +17,8 @@
       <FileName>Pet.cs</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
-      <Property Name="Agendamento" />
       <Property Name="Porte" />
+      <Property Name="Agendamento" />
     </ShowAsAssociation>
   </Class>
   <Class Name="BanhoTosaDomain.Servico">
@@ -28,8 +28,8 @@
       <FileName>Servico.cs</FileName>
     </TypeIdentifier>
     <ShowAsAssociation>
-      <Property Name="Agendamento" />
       <Property Name="Tarefa" />
+      <Property Name="Agendamento" />
     </ShowAsAssociation>
   </Class>
   <Class Name="BanhoTosaDomain.Agendamento">
@@ -59,6 +59,13 @@
     <ShowAsAssociation>
       <Property Name="Tipo" />
     </ShowAsAssociation>
+  </Class>
+  <Class Name="BanhoTosaDomain.BaseEntity">
+    <Position X="0.75" Y="7" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAACAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <FileName>BaseEntity.cs</FileName>
+    </TypeIdentifier>
   </Class>
   <Enum Name="BanhoTosaDomain.Tarefa">
     <Position X="0.5" Y="5" Width="1.5" />

@@ -5,38 +5,14 @@ using System.Text;
 
 namespace BanhoTosaDomain
 {
-    public class Agendamento
+    public class Agendamento : BaseEntity
     {
-        public date Data
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public DateTime Data { get; set; }
 
-        public int Status
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public int Status { get; set; }
 
-        public Pagamento Pagamento
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public Pagamento Pagamento { get; set; }
 
-        public DescontoServico DescontoServico
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public DescontoServico DescontoServico { get; set; }
     }
 }

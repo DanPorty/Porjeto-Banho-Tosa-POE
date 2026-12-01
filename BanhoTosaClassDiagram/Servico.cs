@@ -5,38 +5,12 @@ using System.Text;
 
 namespace BanhoTosaDomain
 {
-    public class Servico
+    public class Servico : BaseEntity
     {
-        public Tarefa Tarefa
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public Tarefa Tarefa { get; set; }
 
-        public int Id
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public double Valor { get; set; }
 
-        public double Valor
-        {
-            get => default;
-            set
-            {
-            }
-        }
-
-        public Agendamento Agendamento
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public Agendamento Agendamento { get; set; }
     }
 }

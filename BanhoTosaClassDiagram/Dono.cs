@@ -3,56 +3,18 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BanhoTosaDomain
+namespace BanhoTosaDomain 
 {
-    public class Dono
+    public class Dono : BaseEntity
     {
-        public string Nome
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public string Nome { get; set; }
 
-        public char CPF
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public char CPF { get; set; }
 
-        public char Telefone
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public char Telefone { get; set; }
 
-        public int QntServicos
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public int QntServicos { get; set; }
 
-        public int Id
-        {
-            get => default;
-            set
-            {
-            }
-        }
-
-        public Pet Pet
-        {
-            get => default;
-            set
-            {
-            }
-        }
+        public Pet Pet { get; set; }
     }
 }
