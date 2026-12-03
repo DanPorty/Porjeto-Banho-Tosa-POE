@@ -3,12 +3,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BanhoTosaDomain
+namespace BanhoTosaDomain.Base
 {
-    public enum Porte
+    public class BaseEntity
     {
-        Pequeno,
-        Medio,
-        Grande
+        public int Id { get; set; }
     }
 }

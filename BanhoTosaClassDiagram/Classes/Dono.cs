@@ -1,17 +1,18 @@
-﻿using System;
+﻿using BanhoTosaDomain.Base;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BanhoTosaDomain 
+namespace BanhoTosaDomain.Classes 
 {
     public class Dono : BaseEntity
     {
         public string Nome { get; set; }
 
-        public char CPF { get; set; }
+        public string CPF { get; set; }
 
-        public char Telefone { get; set; }
+        public string Telefone { get; set; }
 
         public int QntServicos { get; set; }
 

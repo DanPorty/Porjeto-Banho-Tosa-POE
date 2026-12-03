@@ -1,9 +1,9 @@
-﻿using BanhoTosaDomain;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using BanhoTosaRepository.Mapping;
 using System;
 using System.Collections.Generic;
 using System.Text;
+using BanhoTosaDomain.Classes;
 //classe responsavel por conectar os dados eo banco de dados
 
 namespace BanhoTosaRepository
