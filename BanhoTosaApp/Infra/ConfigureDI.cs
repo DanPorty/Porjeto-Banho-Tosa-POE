@@ -1,10 +1,14 @@
 ﻿
+using AutoMapper;
+using BanhoTosaApp.Cadastros;
+using BanhoTosaApp.Models;
 using BanhoTosaDomain.Classes;
 using BanhoTosaRepository.Base;
 using BanhoTosaRepository.Context;
 using BanhoTosaService.Base;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace BanhoTosaApp.Infra
 {
@@ -39,6 +43,39 @@ namespace BanhoTosaApp.Infra
             Services.AddScoped<IBaseService<Pagamento>, BaseService<Pagamento>>();
             Services.AddScoped<IBaseService<DescontoServico>, BaseService<DescontoServico>>();
             #endregion
+
+            #region AutoMapper Injeção de Dependência
+            var mapperConfig = new MapperConfiguration(cfg =>
+            {
+                cfg.CreateMap<Dono, DonoViewModel>().ReverseMap();
+
+                cfg.CreateMap<Pet, PetViewModel>()
+                    .ForMember(dest => dest.DonoId, opt => opt.MapFrom(src => src.Dono.Id))
+                    .ForMember(dest => dest.DonoNome, opt => opt.MapFrom(src => src.Dono.Nome));
+
+                cfg.CreateMap<Servico, ServicoViewModel>().ReverseMap();
+
+                cfg.CreateMap<Agendamento, AgendamentoViewModel>()
+                    .ForMember(dest => dest.PetId, opt => opt.MapFrom(src => src.Pet.Id))
+                    .ForMember(dest => dest.PetNome, opt => opt.MapFrom(src => src.Pet.Nome))
+                    .ForMember(dest => dest.ServicoId, opt => opt.MapFrom(src => src.Servico.Id))
+                    .ForMember(dest => dest.ServicoTarefa, opt => opt.MapFrom(src => src.Servico.Tarefa))
+                    .ForMember(dest => dest.DescontoServicoId, opt => opt.MapFrom(src => src.DescontoServico == null ? (int?)null : src.DescontoServico.Id))
+                    .ForMember(dest => dest.PorcentagemDesconto, opt => opt.MapFrom(src => src.DescontoServico == null ? 0 : src.DescontoServico.Porcentagem))
+                    .ForMember(dest => dest.TipoDesconto, opt => opt.MapFrom(src => src.DescontoServico == null ? default : src.DescontoServico.Tipo));
+
+                cfg.CreateMap<DescontoServico, DescontoServicoViewModel>().ReverseMap();
+
+                cfg.CreateMap<Pagamento, PagamentoViewModel>()
+                    .ForMember(dest => dest.AgendamentoId, opt => opt.MapFrom(src => src.Agendamento.Id))
+                    .ForMember(dest => dest.AgendamentoData, opt => opt.MapFrom(src => src.Agendamento.Data));
+
+            }, NullLoggerFactory.Instance);
+            #endregion
+
+            Services.AddSingleton(mapperConfig.CreateMapper());
+
+            Services.AddTransient<CadastroDono, CadastroDono>();
 
             ServiceProvider = Services.BuildServiceProvider();
         }
