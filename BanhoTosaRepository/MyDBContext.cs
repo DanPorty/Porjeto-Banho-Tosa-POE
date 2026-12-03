@@ -6,7 +6,7 @@ using System.Text;
 using BanhoTosaDomain.Classes;
 //classe responsavel por conectar os dados eo banco de dados
 
-namespace BanhoTosaRepository
+namespace BanhoTosaRepository.Context
 {
     public class MyDBContext : DbContext //ao herdar DbContext a classe pode usar os recursos do EntityFramework (alterações com o banco)
     {

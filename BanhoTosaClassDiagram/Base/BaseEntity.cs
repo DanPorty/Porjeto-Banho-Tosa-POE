@@ -5,7 +5,7 @@ using System.Text;
 
 namespace BanhoTosaDomain.Base
 {
-    public class BaseEntity
+    public class BaseEntity : IBaseEntity
     {
         public int Id { get; set; }
     }

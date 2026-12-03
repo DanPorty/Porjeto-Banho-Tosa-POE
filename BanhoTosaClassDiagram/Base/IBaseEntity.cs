@@ -4,7 +4,8 @@ using System.Text;
 
 namespace BanhoTosaDomain.Base
 {
-    internal class IBaseEntity
+    public interface IBaseEntity
     {
+        int Id { get; set; }
     }
 }
