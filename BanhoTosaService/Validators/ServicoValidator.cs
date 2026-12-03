@@ -1,3 +1,4 @@
+
 using BanhoTosaDomain.Classes;
 using FluentValidation;
 
@@ -8,10 +9,10 @@ namespace BanhoTosaService.Validators
         public ServicoValidator()
         {
             RuleFor(servico => servico.Tarefa)
-                .IsInEnum();
+                .IsInEnum().WithMessage("A tarefa deve ser informada corretamente.");
 
             RuleFor(servico => servico.Valor)
-                .GreaterThan(0);
+                .GreaterThan(0).WithMessage("O valor do serviço deve ser maior que zero.");
         }
     }
 }
