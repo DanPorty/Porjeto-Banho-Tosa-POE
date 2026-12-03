@@ -273,8 +273,6 @@ namespace BanhoTosaApp.Base
             imageListMenu.ColorDepth = ColorDepth.Depth32Bit;
             imageListMenu.ImageStream = (ImageListStreamer)resources.GetObject("imageListMenu.ImageStream");
             imageListMenu.TransparentColor = Color.Transparent;
-            imageListMenu.Images.SetKeyName(0, "find.png");
-            imageListMenu.Images.SetKeyName(1, "register.png");
             // 
             // CadastroBase
             // 

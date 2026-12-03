@@ -1,4 +1,5 @@
-﻿using BanhoTosaDomain.Base;
+﻿
+using BanhoTosaDomain.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,6 +15,8 @@ namespace BanhoTosaDomain.Classes
 
         public Porte Porte { get; set; }
 
-        public Agendamento Agendamento { get; set; }
+        public Dono Dono { get; set; }
+
+        public List<Agendamento> Agendamentos { get; set; }
     }
 }

@@ -102,6 +102,7 @@
             MainMenuStrip = menuStrip1;
             Name = "FormPrincipal";
             Text = "FormPrincipal";
+            WindowState = FormWindowState.Maximized;
             FormClosing += FormPrincipal_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

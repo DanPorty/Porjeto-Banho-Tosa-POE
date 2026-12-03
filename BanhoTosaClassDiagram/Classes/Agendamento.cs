@@ -1,4 +1,5 @@
-﻿using BanhoTosaDomain.Base;
+﻿
+using BanhoTosaDomain.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,10 @@ namespace BanhoTosaDomain.Classes
         public DateTime Data { get; set; }
 
         public int Status { get; set; }
+
+        public Pet Pet { get; set; }
+
+        public Servico Servico { get; set; }
 
         public Pagamento Pagamento { get; set; }
 

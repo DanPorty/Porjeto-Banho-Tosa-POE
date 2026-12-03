@@ -7,7 +7,7 @@ namespace BanhoTosaDomain.Classes
 {
     public enum Tipo
     {
-        PrimeraVisita,
+        PrimeiraVisita,
         DescontoDecimal,
         SemDesconto
     }

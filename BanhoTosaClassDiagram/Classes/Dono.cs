@@ -1,10 +1,11 @@
-﻿using BanhoTosaDomain.Base;
+﻿
+using BanhoTosaDomain.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 
-namespace BanhoTosaDomain.Classes 
+namespace BanhoTosaDomain.Classes
 {
     public class Dono : BaseEntity
     {
@@ -16,6 +17,6 @@ namespace BanhoTosaDomain.Classes
 
         public int QntServicos { get; set; }
 
-        public Pet Pet { get; set; }
+        public List<Pet> Pets { get; set; }
     }
 }

@@ -1,4 +1,5 @@
-﻿using BanhoTosaDomain.Base;
+﻿
+using BanhoTosaDomain.Base;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,5 +14,7 @@ namespace BanhoTosaDomain.Classes
         public string MetodoPag { get; set; }
 
         public bool FoiPago { get; set; }
+
+        public Agendamento Agendamento { get; set; }
     }
 }
