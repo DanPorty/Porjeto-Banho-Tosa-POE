@@ -1,4 +1,5 @@
-﻿using BanhoTosaDomain.Classes;
+﻿
+using BanhoTosaDomain.Classes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -12,6 +13,8 @@ namespace BanhoTosaRepository.Mapping
         public void Configure(EntityTypeBuilder<Pagamento> builder)
         {
             builder.ToTable("Pagamentos");
+
+            builder.HasKey(p => p.Id);
 
             builder.Property(p => p.ValorTotal)
                 .IsRequired();

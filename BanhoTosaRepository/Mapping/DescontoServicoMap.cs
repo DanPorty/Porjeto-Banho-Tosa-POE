@@ -1,4 +1,5 @@
-﻿using BanhoTosaDomain.Classes;
+﻿
+using BanhoTosaDomain.Classes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -12,6 +13,8 @@ namespace BanhoTosaRepository.Mapping
         public void Configure(EntityTypeBuilder<DescontoServico> builder)
         {
             builder.ToTable("DescontosServicos");
+
+            builder.HasKey(d => d.Id);
 
             builder.Property(d => d.Porcentagem)
                 .IsRequired();

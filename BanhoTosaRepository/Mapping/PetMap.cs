@@ -1,4 +1,5 @@
-﻿using BanhoTosaDomain.Classes;
+﻿
+using BanhoTosaDomain.Classes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -24,6 +25,11 @@ namespace BanhoTosaRepository.Mapping
                 .IsRequired();
 
             builder.Property(p => p.Porte)
+                .IsRequired();
+
+            builder.HasOne(p => p.Dono)
+                .WithMany(d => d.Pets)
+                .HasForeignKey("DonoId")
                 .IsRequired();
         }
     }

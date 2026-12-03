@@ -1,4 +1,5 @@
-﻿using BanhoTosaDomain.Classes;
+﻿
+using BanhoTosaDomain.Classes;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using System;
@@ -19,6 +20,11 @@ namespace BanhoTosaRepository.Mapping
                 .IsRequired();
 
             builder.Property(s => s.Valor)
+                .IsRequired();
+
+            builder.HasMany(s => s.Agendamentos)
+                .WithOne(a => a.Servico)
+                .HasForeignKey("ServicoId")
                 .IsRequired();
         }
     }
