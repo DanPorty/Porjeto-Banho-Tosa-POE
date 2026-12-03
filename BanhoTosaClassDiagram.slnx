@@ -1,4 +1,5 @@
 <Solution>
+  <Project Path="BanhoTosaApp/BanhoTosaApp.csproj" Id="e269c24a-9901-4da1-9eca-3e4d9fee5c65" />
   <Project Path="BanhoTosaClassDiagram/BanhoTosaDomain.csproj" />
   <Project Path="BanhoTosaRepository/BanhoTosaRepository.csproj" Id="aa5c3b01-6c55-4f61-824d-7ef1e98e1ee5" />
   <Project Path="BanhoTosaService/BanhoTosaService.csproj" Id="28d12547-3cb2-43d0-ba29-552f23d5ba4a" />

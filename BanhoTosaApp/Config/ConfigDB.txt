@@ -1,0 +1,1 @@
+﻿Host=localhost;Port=5432;Database=BanhoTosaDB;Username=banhotosa_user;Password=1234
