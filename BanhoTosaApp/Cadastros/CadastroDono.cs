@@ -29,8 +29,6 @@ namespace BanhoTosaApp.Cadastros
             dono.CPF = SomenteNumeros(txtCPF);
             dono.Telefone = SomenteNumeros(txtTelefone);
 
-            // Quantidade de serviços só é alterada manualmente na edição do Dono.
-            // No cadastro novo começa em 0 e aumenta quando um serviço é agendado para ele.
             if (IsEditMode)
                 dono.QntServicos = (int)nudQntServicos.Value;
         }

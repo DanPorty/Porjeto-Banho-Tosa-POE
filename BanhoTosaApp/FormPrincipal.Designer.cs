@@ -68,6 +68,7 @@
             petToolStripMenuItem.Name = "petToolStripMenuItem";
             petToolStripMenuItem.Size = new Size(140, 26);
             petToolStripMenuItem.Text = "Pet";
+            petToolStripMenuItem.Click += petToolStripMenuItem_Click;
             // 
             // serviçoToolStripMenuItem
             // 

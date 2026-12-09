@@ -76,6 +76,7 @@ namespace BanhoTosaApp.Infra
             Services.AddSingleton(mapperConfig.CreateMapper());
 
             Services.AddTransient<CadastroDono, CadastroDono>();
+            Services.AddTransient<CadastroPet, CadastroPet>();
 
             ServiceProvider = Services.BuildServiceProvider();
         }

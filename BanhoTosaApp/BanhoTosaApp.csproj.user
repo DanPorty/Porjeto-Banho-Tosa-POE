@@ -7,6 +7,9 @@
     <Compile Update="Cadastros\CadastroDono.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Cadastros\CadastroPet.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Form1.cs">
       <SubType>Form</SubType>
     </Compile>
