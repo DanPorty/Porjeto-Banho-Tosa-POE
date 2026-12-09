@@ -19,5 +19,8 @@ namespace BanhoTosaApp.Models
         public int? DescontoServicoId { get; set; }
         public double PorcentagemDesconto { get; set; }
         public Tipo? TipoDesconto { get; set; }
+
+        // Texto mostrado na lista do MaterialComboBox (ele usa ToString()).
+        public override string ToString() => $"#{Id} - {Data:dd/MM/yyyy HH:mm} - {PetNome} ({ServicoTarefa})";
     }
 }

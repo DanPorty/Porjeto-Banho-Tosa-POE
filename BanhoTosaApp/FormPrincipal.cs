@@ -47,5 +47,12 @@ namespace BanhoTosaApp
             cadastroAgendamento.MdiParent = this;
             cadastroAgendamento.Show();
         }
+
+        private void pagamentoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CadastroPagamento cadastroPagamento = ConfigureDI.ServiceProvider.GetService<CadastroPagamento>();
+            cadastroPagamento.MdiParent = this;
+            cadastroPagamento.Show();
+        }
     }
 }

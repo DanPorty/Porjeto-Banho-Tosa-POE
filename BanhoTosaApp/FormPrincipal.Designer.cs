@@ -96,6 +96,7 @@
             pagamentoToolStripMenuItem.Name = "pagamentoToolStripMenuItem";
             pagamentoToolStripMenuItem.Size = new Size(187, 26);
             pagamentoToolStripMenuItem.Text = "Pagamento";
+            pagamentoToolStripMenuItem.Click += pagamentoToolStripMenuItem_Click;
             // 
             // FormPrincipal
             // 

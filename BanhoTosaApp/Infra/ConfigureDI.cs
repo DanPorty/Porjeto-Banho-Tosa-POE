@@ -69,7 +69,10 @@ namespace BanhoTosaApp.Infra
 
                 cfg.CreateMap<Pagamento, PagamentoViewModel>()
                     .ForMember(dest => dest.AgendamentoId, opt => opt.MapFrom(src => src.Agendamento.Id))
-                    .ForMember(dest => dest.AgendamentoData, opt => opt.MapFrom(src => src.Agendamento.Data));
+                    .ForMember(dest => dest.AgendamentoData, opt => opt.MapFrom(src => src.Agendamento.Data))
+                    .ForMember(dest => dest.PetNome, opt => opt.MapFrom(src => src.Agendamento.Pet.Nome))
+                    .ForMember(dest => dest.DonoNome, opt => opt.MapFrom(src => src.Agendamento.Pet.Dono.Nome))
+                    .ForMember(dest => dest.ServicoTarefa, opt => opt.MapFrom(src => src.Agendamento.Servico.Tarefa));
 
             }, NullLoggerFactory.Instance);
             #endregion
@@ -80,6 +83,7 @@ namespace BanhoTosaApp.Infra
             Services.AddTransient<CadastroPet, CadastroPet>();
             Services.AddTransient<CadastroServico, CadastroServico>();
             Services.AddTransient<CadastroAgendamento, CadastroAgendamento>();
+            Services.AddTransient<CadastroPagamento, CadastroPagamento>();
 
             ServiceProvider = Services.BuildServiceProvider();
         }

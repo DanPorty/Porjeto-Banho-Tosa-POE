@@ -10,6 +10,9 @@
     <Compile Update="Cadastros\CadastroDono.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Update="Cadastros\CadastroPagamento.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Update="Cadastros\CadastroPet.cs">
       <SubType>Form</SubType>
     </Compile>
