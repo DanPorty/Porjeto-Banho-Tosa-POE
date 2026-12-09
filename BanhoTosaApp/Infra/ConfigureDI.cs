@@ -58,11 +58,12 @@ namespace BanhoTosaApp.Infra
                 cfg.CreateMap<Agendamento, AgendamentoViewModel>()
                     .ForMember(dest => dest.PetId, opt => opt.MapFrom(src => src.Pet.Id))
                     .ForMember(dest => dest.PetNome, opt => opt.MapFrom(src => src.Pet.Nome))
+                    .ForMember(dest => dest.DonoNome, opt => opt.MapFrom(src => src.Pet.Dono.Nome))
                     .ForMember(dest => dest.ServicoId, opt => opt.MapFrom(src => src.Servico.Id))
                     .ForMember(dest => dest.ServicoTarefa, opt => opt.MapFrom(src => src.Servico.Tarefa))
                     .ForMember(dest => dest.DescontoServicoId, opt => opt.MapFrom(src => src.DescontoServico == null ? (int?)null : src.DescontoServico.Id))
                     .ForMember(dest => dest.PorcentagemDesconto, opt => opt.MapFrom(src => src.DescontoServico == null ? 0 : src.DescontoServico.Porcentagem))
-                    .ForMember(dest => dest.TipoDesconto, opt => opt.MapFrom(src => src.DescontoServico == null ? default : src.DescontoServico.Tipo));
+                    .ForMember(dest => dest.TipoDesconto, opt => opt.MapFrom(src => src.DescontoServico == null ? (Tipo?)null : src.DescontoServico.Tipo));
 
                 cfg.CreateMap<DescontoServico, DescontoServicoViewModel>().ReverseMap();
 
@@ -77,6 +78,8 @@ namespace BanhoTosaApp.Infra
 
             Services.AddTransient<CadastroDono, CadastroDono>();
             Services.AddTransient<CadastroPet, CadastroPet>();
+            Services.AddTransient<CadastroServico, CadastroServico>();
+            Services.AddTransient<CadastroAgendamento, CadastroAgendamento>();
 
             ServiceProvider = Services.BuildServiceProvider();
         }

@@ -75,6 +75,7 @@
             serviçoToolStripMenuItem.Name = "serviçoToolStripMenuItem";
             serviçoToolStripMenuItem.Size = new Size(140, 26);
             serviçoToolStripMenuItem.Text = "Serviço";
+            serviçoToolStripMenuItem.Click += servicoToolStripMenuItem_Click;
             // 
             // atendimentoToolStripMenuItem
             // 
@@ -88,6 +89,7 @@
             agendamentoToolStripMenuItem.Name = "agendamentoToolStripMenuItem";
             agendamentoToolStripMenuItem.Size = new Size(187, 26);
             agendamentoToolStripMenuItem.Text = "Agendamento";
+            agendamentoToolStripMenuItem.Click += agendamentoToolStripMenuItem_Click;
             // 
             // pagamentoToolStripMenuItem
             // 

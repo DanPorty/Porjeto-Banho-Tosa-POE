@@ -11,5 +11,8 @@ namespace BanhoTosaApp.Models
         public Porte Porte { get; set; }
         public int DonoId { get; set; }
         public string DonoNome { get; set; } = string.Empty;
+
+        // Texto mostrado na lista do MaterialComboBox (ele usa ToString()).
+        public override string ToString() => $"{Nome} ({DonoNome})";
     }
 }

@@ -33,5 +33,19 @@ namespace BanhoTosaApp
             cadastroPet.MdiParent = this;
             cadastroPet.Show();
         }
+
+        private void servicoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CadastroServico cadastroServico = ConfigureDI.ServiceProvider.GetService<CadastroServico>();
+            cadastroServico.MdiParent = this;
+            cadastroServico.Show();
+        }
+
+        private void agendamentoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CadastroAgendamento cadastroAgendamento = ConfigureDI.ServiceProvider.GetService<CadastroAgendamento>();
+            cadastroAgendamento.MdiParent = this;
+            cadastroAgendamento.Show();
+        }
     }
 }
