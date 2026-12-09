@@ -1,7 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using ReaLTaiizor;
+﻿using BanhoTosaApp.Cadastros;
+using BanhoTosaApp.Infra;
+using Microsoft.Extensions.DependencyInjection;
 using ReaLTaiizor.Forms;
 
 namespace BanhoTosaApp
@@ -19,6 +18,13 @@ namespace BanhoTosaApp
             {
                 e.Cancel = true;
             }
+        }
+
+        private void donoToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            CadastroDono cadastroDono = ConfigureDI.ServiceProvider.GetService<CadastroDono>();
+            cadastroDono.MdiParent = this;
+            cadastroDono.Show();
         }
     }
 }

@@ -61,6 +61,7 @@
             donoToolStripMenuItem.Name = "donoToolStripMenuItem";
             donoToolStripMenuItem.Size = new Size(140, 26);
             donoToolStripMenuItem.Text = "Dono";
+            donoToolStripMenuItem.Click += donoToolStripMenuItem_Click;
             // 
             // petToolStripMenuItem
             // 
@@ -101,8 +102,9 @@
             Controls.Add(menuStrip1);
             MainMenuStrip = menuStrip1;
             Name = "FormPrincipal";
-            Text = "FormPrincipal";
+            Text = "Banho e Tosa";
             WindowState = FormWindowState.Maximized;
+            IsMdiContainer = true;
             FormClosing += FormPrincipal_FormClosing;
             menuStrip1.ResumeLayout(false);
             menuStrip1.PerformLayout();

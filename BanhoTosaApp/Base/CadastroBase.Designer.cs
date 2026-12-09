@@ -29,8 +29,6 @@ namespace BanhoTosaApp.Base
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CadastroBase));
             tabControlCadastro = new ReaLTaiizor.Controls.MaterialTabControl();
             tabPageCadastro = new TabPage();
             txtId = new ReaLTaiizor.Controls.MaterialTextBoxEdit();
@@ -43,7 +41,6 @@ namespace BanhoTosaApp.Base
             btnEditar = new ReaLTaiizor.Controls.MaterialButton();
             btnNovo = new ReaLTaiizor.Controls.MaterialButton();
             dataGridViewConsulta = new DataGridView();
-            imageListMenu = new ImageList(components);
             tabControlCadastro.SuspendLayout();
             tabPageCadastro.SuspendLayout();
             panel1.SuspendLayout();
@@ -58,7 +55,6 @@ namespace BanhoTosaApp.Base
             tabControlCadastro.Controls.Add(tabPageConsulta);
             tabControlCadastro.Depth = 0;
             tabControlCadastro.Dock = DockStyle.Fill;
-            tabControlCadastro.ImageList = imageListMenu;
             tabControlCadastro.Location = new Point(3, 64);
             tabControlCadastro.MouseState = ReaLTaiizor.Helper.MaterialDrawHelper.MaterialMouseState.HOVER;
             tabControlCadastro.Multiline = true;
@@ -71,7 +67,6 @@ namespace BanhoTosaApp.Base
             // 
             tabPageCadastro.Controls.Add(txtId);
             tabPageCadastro.Controls.Add(panel1);
-            tabPageCadastro.ImageKey = "register.png";
             tabPageCadastro.Location = new Point(4, 24);
             tabPageCadastro.Name = "tabPageCadastro";
             tabPageCadastro.Padding = new Padding(3);
@@ -167,9 +162,8 @@ namespace BanhoTosaApp.Base
             // 
             // tabPageConsulta
             // 
-            tabPageConsulta.Controls.Add(panel2);
             tabPageConsulta.Controls.Add(dataGridViewConsulta);
-            tabPageConsulta.ImageKey = "find.png";
+            tabPageConsulta.Controls.Add(panel2);
             tabPageConsulta.Location = new Point(4, 24);
             tabPageConsulta.Name = "tabPageConsulta";
             tabPageConsulta.Padding = new Padding(3);
@@ -258,7 +252,8 @@ namespace BanhoTosaApp.Base
             // 
             // dataGridViewConsulta
             // 
-            dataGridViewConsulta.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
+            dataGridViewConsulta.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dataGridViewConsulta.Dock = DockStyle.Fill;
             dataGridViewConsulta.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewConsulta.Location = new Point(6, 6);
             dataGridViewConsulta.Name = "dataGridViewConsulta";
@@ -268,12 +263,6 @@ namespace BanhoTosaApp.Base
             dataGridViewConsulta.TabIndex = 5;
             dataGridViewConsulta.MouseDoubleClick += dataGridViewConsulta_MouseDoubleClick;
             // 
-            // imageListMenu
-            // 
-            imageListMenu.ColorDepth = ColorDepth.Depth32Bit;
-            imageListMenu.ImageStream = (ImageListStreamer)resources.GetObject("imageListMenu.ImageStream");
-            imageListMenu.TransparentColor = Color.Transparent;
-            // 
             // CadastroBase
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -281,7 +270,6 @@ namespace BanhoTosaApp.Base
             ClientSize = new Size(500, 400);
             Controls.Add(tabControlCadastro);
             DrawerTabControl = tabControlCadastro;
-            Icon = (Icon)resources.GetObject("$this.Icon");
             MinimumSize = new Size(500, 400);
             Name = "CadastroBase";
             StartPosition = FormStartPosition.CenterScreen;
@@ -299,7 +287,6 @@ namespace BanhoTosaApp.Base
 
         #endregion
         private TabPage tabPageConsulta;
-        private ImageList imageListMenu;
         protected TabPage tabPageCadastro;
         protected ReaLTaiizor.Controls.MaterialTabControl tabControlCadastro;
         protected DataGridView dataGridViewConsulta;
