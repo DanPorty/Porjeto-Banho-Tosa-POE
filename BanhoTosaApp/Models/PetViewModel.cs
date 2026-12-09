@@ -12,7 +12,7 @@ namespace BanhoTosaApp.Models
         public int DonoId { get; set; }
         public string DonoNome { get; set; } = string.Empty;
 
-        // Texto mostrado na lista do MaterialComboBox (ele usa ToString()).
+        // texto do combo
         public override string ToString() => $"{Nome} ({DonoNome})";
     }
 }

@@ -4,7 +4,7 @@ namespace BanhoTosaApp.Models
 {
     public class AgendamentoViewModel
     {
-        // Significado do campo Status (int) do Agendamento: o índice nesta lista.
+        // nomes do status (índice = valor salvo)
         public static readonly string[] StatusNomes = { "Agendado", "Em andamento", "Concluído", "Cancelado" };
 
         public int Id { get; set; }
@@ -20,7 +20,7 @@ namespace BanhoTosaApp.Models
         public double PorcentagemDesconto { get; set; }
         public Tipo? TipoDesconto { get; set; }
 
-        // Texto mostrado na lista do MaterialComboBox (ele usa ToString()).
+        // texto do combo
         public override string ToString() => $"#{Id} - {Data:dd/MM/yyyy HH:mm} - {PetNome} ({ServicoTarefa})";
     }
 }

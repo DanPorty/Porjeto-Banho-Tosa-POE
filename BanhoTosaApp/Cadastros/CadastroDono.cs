@@ -20,7 +20,7 @@ namespace BanhoTosaApp.Cadastros
         {
             _donoService = donoService;
             InitializeComponent();
-            nudQntServicos.Enabled = false;
+            nudQntServicos.Enabled = false; // bloqueada no cadastro novo
         }
 
         private void PreencheObjeto(Dono dono)
@@ -29,11 +29,12 @@ namespace BanhoTosaApp.Cadastros
             dono.CPF = SomenteNumeros(txtCPF);
             dono.Telefone = SomenteNumeros(txtTelefone);
 
+            // qnt de serviços só muda na edição
             if (IsEditMode)
                 dono.QntServicos = (int)nudQntServicos.Value;
         }
 
-        // A máscara fica visível na tela; para gravar, lê apenas os dígitos.
+        // lê só os números do CPF/telefone
         private static string SomenteNumeros(MaterialMaskedTextBox campo)
         {
             campo.TextMaskFormat = MaskFormat.ExcludePromptAndLiterals;
@@ -48,7 +49,7 @@ namespace BanhoTosaApp.Cadastros
             txtCPF.Text = dono.CPF;
             txtTelefone.Text = dono.Telefone;
             nudQntServicos.Value = dono.QntServicos;
-            nudQntServicos.Enabled = true;
+            nudQntServicos.Enabled = true; // libera na edição
         }
 
         protected override void Salvar()
@@ -80,6 +81,7 @@ namespace BanhoTosaApp.Cadastros
         protected override void Novo()
         {
             base.Novo();
+            // zera e bloqueia a qnt de serviços
             nudQntServicos.Value = 0;
             nudQntServicos.Enabled = false;
         }

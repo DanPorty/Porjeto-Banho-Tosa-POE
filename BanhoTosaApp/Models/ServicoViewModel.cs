@@ -9,7 +9,7 @@ namespace BanhoTosaApp.Models
         public Tarefa Tarefa { get; set; }
         public double Valor { get; set; }
 
-        // Texto mostrado na lista do MaterialComboBox (ele usa ToString()).
+        // texto do combo
         public override string ToString() => $"{Tarefa} - {Valor:C2}";
     }
 }

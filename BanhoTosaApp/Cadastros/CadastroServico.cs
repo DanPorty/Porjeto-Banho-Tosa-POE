@@ -30,7 +30,7 @@ namespace BanhoTosaApp.Cadastros
 
         private void PreencheObjeto(Servico servico)
         {
-            // Sem tarefa selecionada fica um valor inválido, e o ServicoValidator avisa o usuário.
+            // sem tarefa: valor inválido para o validator avisar
             servico.Tarefa = cmbTarefa.SelectedItem is Tarefa tarefa ? tarefa : (Tarefa)(-1);
             servico.Valor = (double)nudValor.Value;
         }

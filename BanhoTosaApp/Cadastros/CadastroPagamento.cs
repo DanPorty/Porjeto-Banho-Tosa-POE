@@ -12,7 +12,7 @@ namespace BanhoTosaApp.Cadastros
 {
     public partial class CadastroPagamento : CadastroBase
     {
-        private const int StatusCancelado = 3; // índice de "Cancelado" em AgendamentoViewModel.StatusNomes
+        private const int StatusCancelado = 3; // índice de Cancelado
 
         private readonly IBaseService<Pagamento> _pagamentoService;
         private readonly IBaseService<Agendamento> _agendamentoService;
@@ -44,15 +44,13 @@ namespace BanhoTosaApp.Cadastros
 
         private void CarregaCombos(int? incluirAgendamentoId = null)
         {
-            // O repositório não faz Include: carregar as entidades relacionadas antes deixa o EF
-            // ligar Pagamento.Agendamento -> Pet -> Dono, Servico e DescontoServico.
+            // carrega relacionamentos para o EF ligar
             _donoService.ReadAll<DonoViewModel>().ToList();
             _petService.ReadAll<PetViewModel>().ToList();
             _servicoService.ReadAll<ServicoViewModel>().ToList();
             _descontoService.ReadAll<DescontoServicoViewModel>().ToList();
 
-            // Pagamento x Agendamento é 1 para 1: só aparecem agendamentos sem pagamento
-            // (e não cancelados). Na edição, o agendamento do próprio pagamento é incluído.
+            // só agendamentos sem pagamento e não cancelados
             var agendamentosComPagamento = _pagamentoService.ReadAll<PagamentoViewModel>()
                 .Select(p => p.AgendamentoId)
                 .ToHashSet();
@@ -62,12 +60,13 @@ namespace BanhoTosaApp.Cadastros
                 .OrderBy(a => a.Data)
                 .ToList();
 
-            // Sem DisplayMember/ValueMember: o combo mostra o ToString() do ViewModel.
+            // combo usa o ToString() do ViewModel
             cmbAgendamento.DataSource = null;
             cmbAgendamento.DataSource = _agendamentos;
             cmbAgendamento.SelectedIndex = -1;
         }
 
+        // valores iniciais da tela
         private void LimpaTela()
         {
             cmbAgendamento.Enabled = true;
@@ -78,7 +77,7 @@ namespace BanhoTosaApp.Cadastros
             lblResumo.Text = "Selecione um agendamento para calcular o valor.";
         }
 
-        // Valor total = valor do serviço menos o desconto do agendamento.
+        // calcula o valor total com desconto
         private static double CalculaValorTotal(Agendamento agendamento)
         {
             var valorServico = agendamento.Servico?.Valor ?? 0;
@@ -86,6 +85,7 @@ namespace BanhoTosaApp.Cadastros
             return Math.Round(valorServico * (1 - porcentagem / 100), 2);
         }
 
+        // mostra o resumo do agendamento
         private void MostraResumo(Agendamento agendamento, double valorTotal)
         {
             var valorServico = agendamento.Servico?.Valor ?? 0;
@@ -95,6 +95,7 @@ namespace BanhoTosaApp.Cadastros
             nudValorTotal.Value = (decimal)valorTotal;
         }
 
+        // atualiza o valor ao escolher o agendamento
         private void cmbAgendamento_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (IsEditMode)
@@ -117,7 +118,7 @@ namespace BanhoTosaApp.Cadastros
             pagamento.MetodoPag = cmbMetodoPag.SelectedItem?.ToString() ?? string.Empty;
             pagamento.FoiPago = chkFoiPago.Checked;
 
-            // Agendamento e valor só são definidos no pagamento novo; na edição ficam como estão.
+            // agendamento e valor só no pagamento novo
             if (!IsEditMode)
             {
                 pagamento.Agendamento = cmbAgendamento.SelectedItem is AgendamentoViewModel vm
@@ -130,7 +131,7 @@ namespace BanhoTosaApp.Cadastros
         private void PreencheTela(Pagamento pagamento)
         {
             cmbAgendamento.SelectedItem = _agendamentos.FirstOrDefault(a => a.Id == pagamento.Agendamento?.Id);
-            cmbAgendamento.Enabled = false;
+            cmbAgendamento.Enabled = false; // trava na edição
             cmbMetodoPag.SelectedItem = pagamento.MetodoPag;
             chkFoiPago.Checked = pagamento.FoiPago;
             if (pagamento.Agendamento != null)
@@ -166,7 +167,7 @@ namespace BanhoTosaApp.Cadastros
         protected override void Novo()
         {
             base.Novo();
-            // Recarrega para incluir agendamentos criados depois que a tela foi aberta.
+            // recarrega agendamentos
             CarregaCombos();
             LimpaTela();
         }
@@ -216,7 +217,7 @@ namespace BanhoTosaApp.Cadastros
             var id = Convert.ToInt32(row.Cells["Id"].Value);
             var pagamento = _pagamentoService.ReadById<Pagamento>(id);
 
-            // Inclui no combo o agendamento deste pagamento (ele já tem pagamento, por isso some da lista).
+            // inclui o agendamento deste pagamento no combo
             CarregaCombos(pagamento.Agendamento?.Id);
             txtId.Text = pagamento.Id.ToString();
             PreencheTela(pagamento);

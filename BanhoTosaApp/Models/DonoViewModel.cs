@@ -9,7 +9,7 @@ namespace BanhoTosaApp.Models
         public string Telefone { get; set; } = string.Empty;
         public int QntServicos { get; set; }
 
-        // O MaterialComboBox desenha a lista aberta usando ToString() (ignora o DisplayMember).
+        // texto do combo
         public override string ToString() => Nome;
     }
 }

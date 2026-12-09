@@ -46,7 +46,7 @@ namespace BanhoTosaApp.Cadastros
         {
             pet.Nome = txtNome.Text;
             pet.Especie = txtEspecie.Text;
-            // Sem porte selecionado fica um valor inválido, e o PetValidator avisa o usuário.
+            // sem porte: valor inválido para o validator avisar
             pet.Porte = cmbPorte.SelectedItem is Porte porte ? porte : (Porte)(-1);
             pet.Dono = cmbDono.SelectedValue is int donoId ? _donoService.ReadById<Dono>(donoId) : null;
         }
@@ -88,7 +88,7 @@ namespace BanhoTosaApp.Cadastros
         protected override void Novo()
         {
             base.Novo();
-            // Recarrega os donos para incluir os cadastrados depois que a tela foi aberta.
+            // recarrega os donos
             CarregaComboDonos();
             cmbPorte.SelectedIndex = -1;
         }

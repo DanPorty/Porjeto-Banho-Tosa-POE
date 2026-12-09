@@ -40,13 +40,11 @@ namespace BanhoTosaApp.Cadastros
 
         private void CarregaCombos()
         {
-            // O repositório não faz Include: carregar Donos e Descontos antes deixa o EF
-            // ligar Pet.Dono e Agendamento.DescontoServico (usados no combo e no grid).
+            // carrega donos e descontos para o EF ligar os relacionamentos
             _donoService.ReadAll<DonoViewModel>().ToList();
             _descontoService.ReadAll<DescontoServicoViewModel>().ToList();
 
-            // Sem DisplayMember/ValueMember: o combo mostra o ToString() do ViewModel
-            // ("Boris (Bruno Lara)", "Banho - R$ 50,00") e o Id vem do item selecionado.
+            // combo usa o ToString() do ViewModel
             _pets = _petService.ReadAll<PetViewModel>().ToList();
             cmbPet.DataSource = null;
             cmbPet.DataSource = _pets;
@@ -64,6 +62,7 @@ namespace BanhoTosaApp.Cadastros
                 cmbDesconto.DataSource = Enum.GetValues(typeof(Tipo));
         }
 
+        // valores iniciais da tela
         private void LimpaTela()
         {
             cmbPet.SelectedIndex = -1;
@@ -75,13 +74,11 @@ namespace BanhoTosaApp.Cadastros
             dtpHora.Value = DateTime.Today.AddHours(DateTime.Now.Hour + 1);
         }
 
-        // Regra de desconto pela quantidade de serviços do dono (antes deste agendamento):
-        //  - 0 serviços (primeiro serviço)        -> PrimeiraVisita, 30%
-        //  - será o 10º, 20º, 30º... serviço      -> DescontoDecimal, 10%
-        //  - demais                               -> SemDesconto
+        // porcentagens dos descontos
         private const double PorcentagemPrimeiraVisita = 30;
         private const double PorcentagemDescontoDecimal = 10;
 
+        // define o desconto pela qnt de serviços do dono
         private static (Tipo Tipo, double Porcentagem) CalculaDesconto(int qntServicosDoDono)
         {
             if (qntServicosDoDono == 0)
@@ -93,8 +90,7 @@ namespace BanhoTosaApp.Cadastros
             return (Tipo.SemDesconto, 0);
         }
 
-        // Ao escolher o pet num agendamento novo, mostra o desconto que será aplicado.
-        // Na edição o desconto já gravado é mantido.
+        // mostra o desconto ao escolher o pet
         private void cmbPet_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (IsEditMode)
@@ -120,7 +116,7 @@ namespace BanhoTosaApp.Cadastros
             agendamento.Data += dtpHora.Value.TimeOfDay;
             agendamento.Status = Math.Max(cmbStatus.SelectedIndex, 0);
 
-            // O desconto é calculado só no agendamento novo, com a quantidade atual do dono.
+            // calcula o desconto só no agendamento novo
             if (!IsEditMode && agendamento.Pet?.Dono != null)
             {
                 var (tipo, porcentagem) = CalculaDesconto(agendamento.Pet.Dono.QntServicos);
@@ -128,8 +124,7 @@ namespace BanhoTosaApp.Cadastros
             }
         }
 
-        // DescontoServico não tem tela própria: reaproveita um desconto igual já cadastrado
-        // ou cria um novo. "SemDesconto" deixa o agendamento sem desconto (é opcional no banco).
+        // busca ou cria o desconto
         private DescontoServico ObtemDesconto(Tipo tipo, double porcentagem)
         {
             if (tipo == Tipo.SemDesconto)
@@ -183,7 +178,7 @@ namespace BanhoTosaApp.Cadastros
             }
         }
 
-        // Regra do projeto: cada serviço agendado soma 1 na quantidade de serviços do dono do pet.
+        // soma 1 serviço ao dono
         private void SomaServicoAoDono(Agendamento agendamento)
         {
             var dono = agendamento.Pet?.Dono;
@@ -197,7 +192,7 @@ namespace BanhoTosaApp.Cadastros
         protected override void Novo()
         {
             base.Novo();
-            // Recarrega para incluir pets e serviços cadastrados depois que a tela foi aberta.
+            // recarrega pets e serviços
             CarregaCombos();
             LimpaTela();
         }
